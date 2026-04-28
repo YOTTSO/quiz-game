@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер: Психология и Инженерия Знаний</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .timer-progress {
+            transition: width 1s linear;
+        }
+        
+        .matching-item {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .matching-selected {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            transform: scale(1.02);
+        }
+        
+        .matching-paired {
+            opacity: 0.4;
+            cursor: default;
+            pointer-events: none;
+            background-color: #f8fafc;
+        }
+
+        .answer-row:nth-child(even) { background-color: #f1f5f9; }
+        
+        .scroll-custom::-webkit-scrollbar { width: 6px; }
+        .scroll-custom::-webkit-scrollbar-track { background: #f1f5f9; }
+        .scroll-custom::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<!-- Chosen Palette: Deep Academic (Slate, Indigo, Rose) -->
+<!-- Application Structure Plan:
+     1. Start screen with rules.
+     2. Question Engine:
+        - Shuffles 30 questions.
+        - Dynamic UI per type (Choice, Input, Matching, Cloze).
+        - Timer logic (auto-fail on 0).
+     3. Logging System:
+        - Records user choice vs correct answer for all 30 items.
+     4. Results Dashboard:
+        - Score-based "Professor" logic as requested.
+        - Detailed scrollable table with answer key.
+-->
+<body class="bg-slate-100 min-h-screen text-slate-900 pb-10">
+
+<div id="app" class="max-w-4xl mx-auto px-4 pt-8">
+    <!-- Screen: Start -->
+    <div id="start-screen" class="bg-white p-10 rounded-3xl shadow-2xl text-center border border-slate-200">
+        <div class="inline-block p-4 bg-indigo-100 rounded-2xl mb-6">
+            <span class="text-4xl text-indigo-600 font-bold tracking-tighter">KM</span>
+        </div>
+        <h1 class="text-4xl font-extrabold text-slate-800 mb-4">Зачет: Управление знаниями</h1>
+        <p class="text-slate-500 mb-8 max-w-lg mx-auto">
+            Вам предстоит ответить на 30 вопросов повышенной сложности. Будьте внимательны: дистракторы подобраны из смежных областей когнитивистики и менеджмента.
+        </p>
+        
+        <div class="flex flex-wrap justify-center gap-3 mb-10 text-xs font-bold uppercase tracking-wider">
+            <span class="bg-slate-800 text-white px-3 py-1 rounded">10 Тестов (1м)</span>
+            <span class="bg-slate-800 text-white px-3 py-1 rounded">5 Вводов (1.5м)</span>
+            <span class="bg-slate-800 text-white px-3 py-1 rounded">10 Вставок (1.5м)</span>
+            <span class="bg-slate-800 text-white px-3 py-1 rounded">5 Соотношений (2м)</span>
+        </div>
+        
+        <button onclick="trainer.init()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-12 py-4 rounded-2xl font-bold transition-all shadow-lg shadow-indigo-200 hover:-translate-y-1">
+            Начать зачет
+        </button>
+    </div>
+
+    <!-- Screen: Quiz -->
+    <div id="quiz-screen" class="hidden">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-200">
+                    <span id="q-counter" class="text-sm font-bold text-slate-400">Вопрос 01 / 30</span>
+                </div>
+                <div id="q-type-badge" class="bg-indigo-100 text-indigo-700 text-[10px] font-bold uppercase px-3 py-1.5 rounded-lg border border-indigo-200">
