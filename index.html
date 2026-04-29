@@ -62,7 +62,7 @@
             <div id="question-content" class="flex-grow"></div>
             
             <div id="feedback-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md z-10 flex flex-col items-center justify-center p-8 text-center transition-all">
-<div id="feedback-icon" class="text-7xl mb-6"></div>
+                <div id="feedback-icon" class="text-7xl mb-6"></div>
                 <h3 id="feedback-title" class="text-4xl font-black mb-4"></h3>
                 <p id="feedback-desc" class="text-slate-700 mb-8 max-w-xl text-lg font-medium leading-relaxed"></p>
                 <button onclick="trainer.nextQuestion()" class="bg-slate-900 hover:bg-slate-800 text-white px-12 py-4 rounded-2xl font-bold text-lg transition-all shadow-xl">
@@ -126,8 +126,7 @@
 <script>
 // 16 ТЕСТОВЫХ ВОПРОСОВ (Распределение правильных: 4 раза [0], 4 раза [1], 4 раза [2], 4 раза [3])
 const MC_QUESTIONS = [
-    { type: 'choice', t: 180, q: "В чем заключается фундаментальная суть аналитической функции управления знаниями?", o: ["Непрерывный мониторинг, фильтрация информационных потоков и придание им дополнительной ценности через обобщение", "Объединение человеческих и технологических аспектов для создания единого корпоративного пространства", "Построение юридических барьеров на пути утечки критически важной стратегической информации", "Перевод неявных интуитивных догадок экспертов в строгие концептуальные модели и
-регламенты"], a: 0 },
+    { type: 'choice', t: 180, q: "В чем заключается фундаментальная суть аналитической функции управления знаниями?", o: ["Непрерывный мониторинг, фильтрация информационных потоков и придание им дополнительной ценности через обобщение", "Объединение человеческих и технологических аспектов для создания единого корпоративного пространства", "Построение юридических барьеров на пути утечки критически важной стратегической информации", "Перевод неявных интуитивных догадок экспертов в строгие концептуальные модели и регламенты"], a: 0 },
     { type: 'choice', t: 180, q: "Какое условие делает приобретение знаний через внешний консалтинг наиболее эффективным?", o: ["Полный отказ от использования собственных внутренних систем генерации идей", "Дефицит собственных компетенций, требующий стандартизации процедур опытными специалистами", "Стимулирование исключительно интуитивного обмена опытом без создания концептов", "Наличие жестко структурированной системы тайм-менеджмента на всех уровнях"], a: 1 },
     { type: 'choice', t: 180, q: "Какова главная роль корпоративной памяти в структуре жизненного цикла контента?", o: ["Обеспечение юридической чистоты запатентованных технологических разработок компании", "Исключительная архивация устаревших инструкций для освобождения серверного пространства", "Аккумуляция информации из опыта, фиксация контекста решений и предотвращение повторения ошибок", "Полная замена человеческого капитала автоматизированными системами машинного обучения"], a: 2 },
     { type: 'choice', t: 180, q: "Какой технологический драйвер обеспечивает извлечение данных из видео- и фотоархивов?", o: ["Семантический текстовый поиск", "Графы знаний (Knowledge Graphs)", "Инструменты Business Intelligence", "Компьютерное зрение (Computer Vision)"], a: 3 },
@@ -137,8 +136,7 @@ const MC_QUESTIONS = [
     { type: 'choice', t: 180, q: "Что, по мнению П. Сенге и М. Педлера, характеризует 'обучающуюся организацию'?", o: ["Строгая иерархичность процессов, исключающая любые отклонения от установленных регламентов", "Ориентация исключительно на использование внешнего бенчмаркинга и покупку готовых лицензий", "Способность хранить всю информацию в головах сотрудников без использования IT-инфраструктуры", "Способность постоянно трансформироваться, развивать свой творческий потенциал и быстро адаптироваться"], a: 3 },
     { type: 'choice', t: 180, q: "Для чего в управлении знаниями используются 'графы знаний'?", o: ["Моделирование семантических связей между объектами и экспертами для визуализации компетенций", "Правовая защита интеллектуальной собственности от промышленного шпионажа", "Организация корпоративных конференций и интенсивов для топ-менеджмента", "Снижение стоимости продукции за счет экономии на обучающих программах"], a: 0 },
     { type: 'choice', t: 180, q: "Какой из перечисленных инструментов относится к активным методам производства знаний?", o: ["Чтение корпоративных стандартов и монографий", "Мозговой штурм, метод Дельфи и ролевые игры", "Автоматизированное извлечение инсайтов из Big Data", "Слияние с компанией-конкурентом как имущественным комплексом"], a: 1 },
-    { type: 'choice', t: 180, q: "В чем заключается стратегическая функция управления знаниями?", o: ["В обеспечении непрерывного доступа сотрудников к социальным сетям", "В сборе сырых данных без их последующей контекстуальной обработки", "В связывании KM-процессов с общими бизнес-целями, снижением затрат и инновациями", "В формализации
-исключительно неявных знаний менеджеров высшего звена"], a: 2 },
+    { type: 'choice', t: 180, q: "В чем заключается стратегическая функция управления знаниями?", o: ["В обеспечении непрерывного доступа сотрудников к социальным сетям", "В сборе сырых данных без их последующей контекстуальной обработки", "В связывании KM-процессов с общими бизнес-целями, снижением затрат и инновациями", "В формализации исключительно неявных знаний менеджеров высшего звена"], a: 2 },
     { type: 'choice', t: 180, q: "Какой метод распространения знаний предполагает прямую передачу неявного опыта от эксперта новичку?", o: ["Использование семантического поиска", "Анализ Data Warehouse", "Применение генеративного ИИ", "Наставничество и коучинг"], a: 3 },
     { type: 'choice', t: 180, q: "Какую роль выполняют брокеры знаний и фасилитаторы в корпоративной культуре?", o: ["Они курируют процессы обмена опытом и выступают связующим звеном в коммуникации", "Они занимаются исключительно написанием программного кода для баз данных", "Они отвечают за юридическое оформление патентов и лицензионных договоров", "Они проводят финансовый аудит расходов на корпоративное обучение"], a: 0 },
     { type: 'choice', t: 180, q: "Что подразумевается под 'оформлением лучших практик' (Best Practices)?", o: ["Создание искусственных барьеров для предотвращения обмена опытом между отделами", "Извлечение уроков из прошлого успешного опыта и их последующая институционализация", "Поиск наиболее дешевых программных продуктов для внедрения на предприятии", "Отказ от собственных инноваций в пользу покупки готовых решений у партнеров"], a: 1 },
@@ -156,7 +154,7 @@ const CL_QUESTIONS = [
     { type: 'cloze', t: 180, q: "Технология ____ обеспечивает ИИ-генерацию контента строго по внутренним документам.", o: ["RAG", "OCR", "NLP", "API", "CRM"], a: "RAG" }, // 0
     { type: 'cloze', t: 180, q: "____ память позволяет аккумулировать контекст решений и избегать повторения ошибок.", o: ["Оперативная", "Корпоративная", "Генетическая", "Индивидуальная", "Скрытая"], a: "Корпоративная" }, // 1
     { type: 'cloze', t: 180, q: "Процесс генерации идей часто происходит в условиях высокой степени ____.", o: ["структурированности", "очевидности", "неопределенности", "автоматизации", "стандартизации"], a: "неопределенности" }, // 2
-{ type: 'cloze', t: 180, q: "Разработка барьеров от утечки информации относится к ____ функции.", o: ["социальной", "операционной", "творческой", "охранной", "распределительной"], a: "охранной" }, // 3
+    { type: 'cloze', t: 180, q: "Разработка барьеров от утечки информации относится к ____ функции.", o: ["социальной", "операционной", "творческой", "охранной", "распределительной"], a: "охранной" }, // 3
     { type: 'cloze', t: 180, q: "____ знания — это превращение информации в устойчивые навыки сотрудников.", o: ["Генерация", "Продажа", "Удаление", "Покупка", "Усвоение"], a: "Усвоение" }, // 4
     { type: 'cloze', t: 180, q: "Инструменты Business ____ способствуют принятию обоснованных решений на основе анализа среды.", o: ["Intelligence", "Communication", "Logic", "Structure", "Memory"], a: "Intelligence" }, // 0
     { type: 'cloze', t: 180, q: "Машинное обучение позволяет выявлять скрытые ____ в поведении клиентов и сотрудников.", o: ["ошибки", "закономерности", "убытки", "эмоции", "документы"], a: "закономерности" }, // 1
@@ -197,12 +195,12 @@ const trainer = {
 
         // Обновление UI команды
         const banner = document.getElementById('team-banner');
-        banner.className = text-center font-black text-2xl py-3 rounded-2xl mb-6 border-2 uppercase tracking-wide transition-all duration-500 ${currentTeam === 'red' ? 'team-red' : 'team-blue'};
-        banner.innerText = Отвечает ${teamName} команда;
+        banner.className = `text-center font-black text-2xl py-3 rounded-2xl mb-6 border-2 uppercase tracking-wide transition-all duration-500 ${currentTeam === 'red' ? 'team-red' : 'team-blue'}`;
+        banner.innerText = `Отвечает ${teamName} команда`;
 
-        document.getElementById('q-counter').innerText = Вопрос ${(this.currentIdx+1).toString().padStart(2,'0')} / 32;
+        document.getElementById('q-counter').innerText = `Вопрос ${(this.currentIdx+1).toString().padStart(2,'0')} / 32`;
         const content = document.getElementById('question-content');
-        content.innerHTML = <h2 class="text-2xl font-bold mb-8 text-slate-800 leading-snug">${data.q}</h2>;
+        content.innerHTML = `<h2 class="text-2xl font-bold mb-8 text-slate-800 leading-snug">${data.q}</h2>`;
 
         if (data.type === 'choice') this.buildChoice(data, content, currentTeam);
         if (data.type === 'cloze') this.buildCloze(data, content, currentTeam);
@@ -216,13 +214,13 @@ const trainer = {
         const focusClass = team === 'red' ? 'border-red-500 bg-red-50' : 'border-indigo-500 bg-indigo-50';
 
         data.o.forEach((opt, i) => {
-const btn = document.createElement('button');
+            const btn = document.createElement('button');
             btn.className = "btn-option p-5 text-left border-2 border-slate-200 rounded-2xl hover:bg-slate-50 font-semibold text-[15px] text-slate-700 leading-tight";
             btn.innerText = opt;
             btn.onclick = () => {
                 this.userAnswer = i; this.userLabel = opt;
                 Array.from(grid.children).forEach(el => el.className = "btn-option p-5 text-left border-2 border-slate-200 rounded-2xl hover:bg-slate-50 font-semibold text-[15px] text-slate-700 leading-tight");
-                btn.className = btn-option p-5 text-left border-2 rounded-2xl font-bold text-slate-900 ${focusClass};
+                btn.className = `btn-option p-5 text-left border-2 rounded-2xl font-bold text-slate-900 ${focusClass}`;
                 document.getElementById('submit-btn').disabled = false;
             };
             grid.appendChild(btn);
@@ -242,7 +240,7 @@ const btn = document.createElement('button');
             btn.onclick = () => {
                 this.userAnswer = opt; this.userLabel = opt;
                 Array.from(flex.children).forEach(el => el.className = "btn-option px-6 py-3 border-2 border-slate-200 rounded-xl hover:bg-slate-50 font-bold text-slate-600 text-lg");
-                btn.className = btn-option px-6 py-3 border-2 rounded-xl font-black ${focusClass};
+                btn.className = `btn-option px-6 py-3 border-2 rounded-xl font-black ${focusClass}`;
                 document.getElementById('submit-btn').disabled = false;
             };
             flex.appendChild(btn);
@@ -277,12 +275,12 @@ const btn = document.createElement('button');
         document.getElementById('timer-bar').style.width = pct + '%';
         const s = Math.max(0, this.timeLeft % 60);
         const m = Math.max(0, Math.floor(this.timeLeft / 60));
-        document.getElementById('timer-text').innerText = ${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')};
+        document.getElementById('timer-text').innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
         
         let color = 'bg-indigo-500';
         if (this.currentIdx % 2 === 0) color = 'bg-rose-500'; // Для красных таймер красноватый
         if (pct < 15) color = 'bg-red-700 animate-pulse'; // Критическое время
-        document.getElementById('timer-bar').className = timer-progress h-4 rounded-full ${color};
+        document.getElementById('timer-bar').className = `timer-progress h-4 rounded-full ${color}`;
     },
 
     processAnswer(timeout = false) {
@@ -296,7 +294,7 @@ const btn = document.createElement('button');
             if(data.type === 'choice') { 
                 correct = this.userAnswer === data.a; 
                 key = data.o[data.a];
-} else if(data.type === 'cloze') { 
+            } else if(data.type === 'cloze') { 
                 correct = this.userLabel === data.a; 
                 key = data.a; 
             }
@@ -330,12 +328,12 @@ const btn = document.createElement('button');
             icon.innerHTML = '🎯';
             title.innerText = 'Ответ Верный!';
             title.className = 'text-5xl font-black mb-4 text-emerald-600';
-            desc.innerText = Команда получает балл.;
+            desc.innerText = `Команда получает балл.`;
         } else {
             icon.innerHTML = isTimeout ? '⏳' : '⛔';
             title.innerText = isTimeout ? 'Время вышло' : 'Ошибка';
             title.className = 'text-5xl font-black mb-4 text-rose-600';
-            desc.innerHTML = Правильный вариант:<br><strong class="text-slate-900 block mt-3 p-4 bg-slate-100 rounded-xl border border-slate-200">${correctText}</strong>;
+            desc.innerHTML = `Правильный вариант:<br><strong class="text-slate-900 block mt-3 p-4 bg-slate-100 rounded-xl border border-slate-200">${correctText}</strong>`;
         }
     },
 
@@ -382,13 +380,13 @@ const btn = document.createElement('button');
             const teamBadge = log.team === 'Красные' 
                 ? '<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">Красные</span>'
                 : '<span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold">Синие</span>';
-tr.innerHTML = 
+            tr.innerHTML = `
                 <td class="p-4 text-center font-bold text-slate-400">${index + 1}</td>
                 <td class="p-4 text-center">${teamBadge}</td>
                 <td class="p-4 font-medium text-xs leading-relaxed text-slate-700">${log.q}</td>
                 <td class="p-4 text-xs font-bold ${log.s ? 'text-emerald-600' : 'text-rose-600'}">${log.u}</td>
                 <td class="p-4 text-xs text-slate-600 font-medium">${log.k}</td>
-            ;
+            `;
             tbody.appendChild(tr);
         });
     }
